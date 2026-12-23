@@ -1,0 +1,10 @@
+# DJI's LUT is not ours to share, so LUT files never go in the repository
+*.cube
+# Built app: attach it to a GitHub release instead
+*.exe
+# Videos
+*.mp4
+*.MP4
+*.mov
+*.LRF
+Graded/
