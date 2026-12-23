@@ -238,7 +238,8 @@ public static class FF
     {
         if (dir == null)
         {
-            var places = new List<string> { AppDomain.CurrentDomain.BaseDirectory };
+            string home = AppDomain.CurrentDomain.BaseDirectory; // the zip has its own copy, so that comes first
+            var places = new List<string> { System.IO.Path.Combine(home, "ffmpeg"), home };
             foreach (var p in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(';')) if (p.Trim() != "") places.Add(p.Trim().Trim('"'));
             try
             {
@@ -247,7 +248,7 @@ public static class FF
             }
             catch (IOException) { } catch (UnauthorizedAccessException) { }
             foreach (var p in places) { try { if (File.Exists(System.IO.Path.Combine(p, "ffmpeg.exe"))) { dir = p; break; } } catch (ArgumentException) { } }
-            if (dir == null) throw new FileNotFoundException("FFmpeg was not found. Install it with: winget install Gyan.FFmpeg");
+            if (dir == null) throw new FileNotFoundException("FFmpeg was not found. If you downloaded the zip, extract the whole folder and open the app from there. Otherwise, install it with: winget install Gyan.FFmpeg");
         }
         return System.IO.Path.Combine(dir, name + ".exe");
     }

@@ -1,0 +1,23 @@
+# Makes the ready-to-use zip: app + FFmpeg + source + licenses. Usage: package.ps1 [-Version 1.0.0]
+param([string]$Version = '1.0.0')
+$ErrorActionPreference = 'Stop'
+$root = Split-Path $PSScriptRoot -Parent
+& "$PSScriptRoot\build.ps1"; if ($LASTEXITCODE) { throw 'Build failed. Close the app if it is open, then try again.' }
+
+$bin = Split-Path (Get-Command ffmpeg.exe).Source; $ff = Split-Path $bin
+foreach ($f in "$bin\ffmpeg.exe", "$bin\ffprobe.exe", "$ff\LICENSE", "$ff\README.txt") { if (!(Test-Path -LiteralPath $f)) { throw "Missing $f. Install FFmpeg with: winget install Gyan.FFmpeg" } }
+
+$dist = "$root\dist"; $name = "D-Log M Studio"; $out = "$dist\$name"; $zip = "$dist\D-Log-M-Studio-$Version.zip"
+if (Test-Path $out) { Remove-Item -Recurse -Force $out }; if (Test-Path $zip) { Remove-Item $zip }
+New-Item -ItemType Directory -Force "$out\ffmpeg", "$out\src" | Out-Null
+Copy-Item "$root\D-Log M Studio.exe", "$root\LICENSE", "$PSScriptRoot\START HERE.txt" $out
+Copy-Item "$PSScriptRoot\*.cs", "$PSScriptRoot\*.ps1", "$PSScriptRoot\Window.xaml", "$PSScriptRoot\app.ico", "$PSScriptRoot\START HERE.txt" "$out\src"
+Copy-Item "$bin\ffmpeg.exe", "$bin\ffprobe.exe", "$ff\LICENSE", "$ff\README.txt" "$out\ffmpeg"
+
+# DJI's LUT is not ours to share, so refuse to ship any LUT.
+if (Get-ChildItem $out -Recurse -Filter *.cube) { throw 'A .cube file got into the package.' }
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+[IO.Compression.ZipFile]::CreateFromDirectory($out, $zip, 'Optimal', $true)
+Remove-Item -Recurse -Force $out
+"$zip  $([math]::Round((Get-Item $zip).Length / 1MB)) MB"
+"SHA-256 $((Get-FileHash $zip).Hash)"

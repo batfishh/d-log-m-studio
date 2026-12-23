@@ -8,17 +8,14 @@ A small Windows app that turns flat D-Log M footage from the DJI Osmo Action 5 P
 - Before/after comparison, in the preview and in exports
 - Exports one clip or many, and never changes your originals
 
-## Setup
+## Get started
 
-1. Use 64-bit Windows 10 or 11.
-2. Install [FFmpeg](https://ffmpeg.org/) (a full build):
-   ```powershell
-   winget install Gyan.FFmpeg
-   ```
+1. Download the zip from [Releases](https://github.com/batfishh/d-log-m-studio/releases) and extract the whole folder. FFmpeg is included, so there is nothing to install.
+2. Open `D-Log M Studio.exe`. If Windows shows a warning, it is because the app is not signed: choose **More info**, then **Run anyway**.
 3. Download the **D-Log M to Rec.709 LUT** from [DJI's Osmo Action 5 Pro download page](https://www.dji.com/osmo-action-5-pro/downloads).
-4. Build the app (see below) and open it. Click **Choose LUT** and select the `.cube` file. The app remembers it.
+4. Click **Choose LUT** and select the `.cube` file. The app remembers it.
 
-The LUT is not included in this repository.
+The LUT is not included, because it is DJI's file. You need 64-bit Windows 10 or 11 and up-to-date graphics drivers.
 
 ## Export formats
 
@@ -34,10 +31,16 @@ For the most room to grade in another editor, export with the **Natural** look. 
 
 ## Build
 
-No tools to install. The script uses the C# compiler that comes with Windows:
+The script uses the C# compiler that comes with Windows:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File src\build.ps1
+```
+
+An app you build yourself needs FFmpeg: `winget install Gyan.FFmpeg`. With that installed, this makes the ready-to-use zip in `dist`:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File src\package.ps1
 ```
 
 ## Known limits
@@ -52,4 +55,4 @@ This is an independent project, not affiliated with or endorsed by DJI. DJI and 
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) for this project. The release zip also contains an unmodified [FFmpeg build from gyan.dev](https://www.gyan.dev/ffmpeg/builds/), a separate program under the GPL v3. Its license and source link are in the `ffmpeg` folder.

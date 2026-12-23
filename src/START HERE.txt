@@ -1,0 +1,24 @@
+D-LOG M STUDIO
+
+1. Extract the whole zip first. The app will not work from inside the zip.
+2. Open "D-Log M Studio.exe".
+   If Windows shows a warning, it is because the app is not signed.
+   Choose "More info", then "Run anyway".
+3. Click "Get it from DJI" and download the D-Log M to Rec.709 LUT.
+4. Click "Choose LUT" and select the .cube file. You only do this once.
+5. Drag in your videos, pick a look, and export.
+
+Keep the "ffmpeg" folder next to the app. The app needs it.
+
+Needs 64-bit Windows 10 or 11 and up-to-date graphics drivers.
+
+Why is the LUT not included? It is DJI's file, so you download it from them.
+
+SOURCE CODE AND LICENSES
+D-Log M Studio: MIT license, see LICENSE. Its source is in the "src" folder
+and at https://github.com/batfishh/d-log-m-studio
+FFmpeg: a separate program under the GNU GPL v3, included unchanged from
+https://www.gyan.dev/ffmpeg/builds/. Its license, version and source link
+are in the "ffmpeg" folder.
+
+This is an independent project, not affiliated with or endorsed by DJI.
