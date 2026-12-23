@@ -10,12 +10,17 @@ A small Windows app that turns flat D-Log M footage from the DJI Osmo Action 5 P
 
 ## Get started
 
-1. Download the zip from [Releases](https://github.com/batfishh/d-log-m-studio/releases) and extract the whole folder. FFmpeg is included, so there is nothing to install.
-2. Open `D-Log M Studio.exe`. If Windows shows a warning, it is because the app is not signed: choose **More info**, then **Run anyway**.
-3. Download the **D-Log M to Rec.709 LUT** from [DJI's Osmo Action 5 Pro download page](https://www.dji.com/osmo-action-5-pro/downloads).
-4. Click **Choose LUT** and select the `.cube` file. The app remembers it.
+1. **[Download D-Log-M-Studio.exe](https://github.com/batfishh/d-log-m-studio/releases/latest/download/D-Log-M-Studio.exe)** and open it. There is nothing to install. The first launch takes a few seconds to set up.
+   If Windows shows a warning, it is because the app is not signed: choose **More info**, then **Run anyway**.
+2. Click **Get it from DJI** and download the **D-Log M to Rec.709 LUT**. This file turns the flat footage into normal color. It is DJI's file, so it is not included.
+3. Click **Choose LUT** and select the file you downloaded. You only do this once.
+4. Drag in your videos, pick a look, and click **Export this clip**.
 
-The LUT is not included, because it is DJI's file. You need 64-bit Windows 10 or 11 and up-to-date graphics drivers.
+You need 64-bit Windows 10 or 11, up-to-date graphics drivers and about 700 MB of free space, plus room for your videos.
+
+If your antivirus blocks the app, try the zip from [Releases](https://github.com/batfishh/d-log-m-studio/releases): extract the whole folder, then open the app inside it.
+
+To remove the app, delete the `.exe` and the `D-Log M Studio` folders in `%LOCALAPPDATA%` and `%APPDATA%`.
 
 ## Export formats
 
@@ -37,7 +42,7 @@ The script uses the C# compiler that comes with Windows:
 powershell -ExecutionPolicy Bypass -File src\build.ps1
 ```
 
-An app you build yourself needs FFmpeg: `winget install Gyan.FFmpeg`. With that installed, this makes the ready-to-use zip in `dist`:
+An app you build yourself needs FFmpeg: `winget install Gyan.FFmpeg`. With that installed, this makes both downloads in `dist`, the single `.exe` and the zip:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File src\package.ps1
@@ -55,4 +60,4 @@ This is an independent project, not affiliated with or endorsed by DJI. DJI and 
 
 ## License
 
-[MIT](LICENSE) for this project. The release zip also contains an unmodified [FFmpeg build from gyan.dev](https://www.gyan.dev/ffmpeg/builds/), a separate program under the GPL v3. Its license and source link are in the `ffmpeg` folder.
+[MIT](LICENSE) for this project. The downloads also contain an unmodified [FFmpeg build from gyan.dev](https://www.gyan.dev/ffmpeg/builds/), a separate program under the GPL v3. Its license and source link are under **Licenses** in the app, and in the `ffmpeg` folder of the zip.

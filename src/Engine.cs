@@ -238,6 +238,7 @@ public static class FF
     {
         if (dir == null)
         {
+            if (Bundle.Exists) { Bundle.Unpack(); dir = Bundle.Dir; return System.IO.Path.Combine(dir, name + ".exe"); }
             string home = AppDomain.CurrentDomain.BaseDirectory; // the zip has its own copy, so that comes first
             var places = new List<string> { System.IO.Path.Combine(home, "ffmpeg"), home };
             foreach (var p in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(';')) if (p.Trim() != "") places.Add(p.Trim().Trim('"'));

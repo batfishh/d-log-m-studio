@@ -112,7 +112,28 @@ public partial class Studio
             settle.Stop(); prepareId++; StopPlayer(true); FF.Kill(stillJob, true); FF.Kill(prepareJob, true);
         };
         string lutName; lut = LutStore.Saved(out lutName); ShowLut(lutName);
-        Buttons(); Win.Loaded += (o, e) => { try { FF.Tool("ffmpeg"); } catch (FileNotFoundException x) { hint.Text = x.Message; return; } AddFiles(files); };
+        Buttons(); Win.Loaded += (o, e) => SetUp(files); Get<Button>("Licenses").Click += (o, e) => ShowLicenses();
+    }
+
+    // Finds FFmpeg, unpacking it on the first launch of the single-file version. The window stays disabled until that is done.
+    async void SetUp(string[] files)
+    {
+        var root = (UIElement)Win.Content; var add = Get<Button>("AddBig"); string text = hint.Text;
+        root.IsEnabled = Win.AllowDrop = false; add.Visibility = Visibility.Collapsed;
+        try
+        {
+            if (!await Task.Run(() => Bundle.Ready())) hint.Text = "Setting up for first use. This takes a few seconds and only happens once.";
+            await Task.Run(() => FF.Tool("ffmpeg"));
+        }
+        catch (IOException x) { hint.Text = x.Message; return; } // FileNotFoundException is an IOException too
+        hint.Text = text; add.Visibility = Visibility.Visible; root.IsEnabled = Win.AllowDrop = true; AddFiles(files);
+    }
+
+    void ShowLicenses()
+    {
+        var box = new TextBox { Text = Bundle.Licenses(), IsReadOnly = true, TextWrapping = TextWrapping.Wrap, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, BorderThickness = new Thickness(0), Padding = new Thickness(16), FontFamily = new FontFamily("Consolas"), FontSize = 13 };
+        var win = new Window { Title = "Licenses", Owner = Win, Icon = Win.Icon, Width = 760, Height = 600, WindowStartupLocation = WindowStartupLocation.CenterOwner, Content = box };
+        System.Windows.Automation.AutomationProperties.SetName(win, "Licenses"); win.ShowDialog();
     }
 
     [DllImport("dwmapi.dll")] static extern int DwmSetWindowAttribute(IntPtr window, int attribute, ref int value, int size);

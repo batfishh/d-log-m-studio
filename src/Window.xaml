@@ -3,6 +3,8 @@
         FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13" WindowStartupLocation="CenterScreen" AllowDrop="True" UseLayoutRounding="True">
   <!-- Greys are deliberately neutral so the interface does not influence how colours in the picture look. -->
   <Window.Resources>
+    <!-- Without its own template, a disabled list turns white. -->
+    <ControlTemplate x:Key="PlainList" TargetType="ListBox"><ScrollViewer Focusable="False" Padding="{TemplateBinding Padding}"><ItemsPresenter/></ScrollViewer></ControlTemplate>
     <SolidColorBrush x:Key="Panel" Color="#1F1F1F"/>
     <SolidColorBrush x:Key="Raised" Color="#2D2D2D"/>
     <SolidColorBrush x:Key="Hover" Color="#3A3A3A"/>
@@ -114,7 +116,7 @@
         <Button x:Name="Add" DockPanel.Dock="Right" Style="{StaticResource Ghost}" ToolTip="Add videos" AutomationProperties.Name="Add videos"><TextBlock Style="{StaticResource Icon}" Text="&#xE710;"/></Button>
         <Button x:Name="Remove" DockPanel.Dock="Right" Style="{StaticResource Ghost}" ToolTip="Remove the selected clip from this list. The file is not deleted" AutomationProperties.Name="Remove clip"><TextBlock Style="{StaticResource Icon}" Text="&#xE738;"/></Button>
       </DockPanel>
-      <ListBox x:Name="Clips" Margin="10,0,8,10"/>
+      <ListBox x:Name="Clips" Template="{StaticResource PlainList}" Margin="10,0,8,10"/>
     </DockPanel>
 
     <!-- Middle: picture, player and export -->
@@ -175,7 +177,7 @@
     <!-- Right: looks and adjustments. App.cs fills Looks, ColourKnobs and EffectKnobs. -->
     <Border Grid.Column="2" Background="{StaticResource Panel}"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="18,20,14,20">
       <TextBlock Style="{StaticResource H}" Text="Look"/>
-      <ListBox x:Name="Looks" Margin="-7,-4,-7,14" ScrollViewer.VerticalScrollBarVisibility="Disabled"><ListBox.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="2"/></ItemsPanelTemplate></ListBox.ItemsPanel></ListBox>
+      <ListBox x:Name="Looks" Template="{StaticResource PlainList}" Margin="-7,-4,-7,14" ScrollViewer.VerticalScrollBarVisibility="Disabled"><ListBox.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="2"/></ItemsPanelTemplate></ListBox.ItemsPanel></ListBox>
       <DockPanel Margin="0,0,0,8"><Button x:Name="Reset" DockPanel.Dock="Right" Style="{StaticResource Ghost}" Content="Reset" Height="28" Margin="0,0,-10,0" ToolTip="Put every slider back to this look's defaults"/><TextBlock Style="{StaticResource H}" Text="Color" Margin="0" VerticalAlignment="Center"/></DockPanel>
       <StackPanel x:Name="ColourKnobs"/>
       <TextBlock Style="{StaticResource H}" Text="Effects" Margin="0,16,0,10"/>
@@ -184,6 +186,7 @@
       <TextBlock Style="{StaticResource H}" Text="Conversion LUT" Margin="0,12,0,8"/>
       <DockPanel Margin="0,0,0,10"><Button x:Name="PickLut" DockPanel.Dock="Right" Content="Choose" Height="30" Margin="10,0,0,0" ToolTip="Choose a .cube file" AutomationProperties.Name="Choose conversion LUT"/><TextBlock x:Name="LutName" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{StaticResource Muted}"/></DockPanel>
       <CheckBox x:Name="UseLut" IsChecked="True" Content="Apply this LUT" ToolTip="Turn off for clips that were not recorded in D-Log M"/>
+      <Button x:Name="Licenses" Style="{StaticResource Ghost}" Content="Licenses" HorizontalAlignment="Left" Margin="-10,16,0,0"/>
     </StackPanel></ScrollViewer></Border>
   </Grid>
 </Window>

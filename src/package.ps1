@@ -1,4 +1,4 @@
-# Makes the ready-to-use zip: app + FFmpeg + source + licenses. Usage: package.ps1 [-Version 1.0.0]
+# Makes the two downloads in "dist": a single .exe with FFmpeg inside, and a zip with app + FFmpeg + source + licenses. Usage: package.ps1 [-Version 1.0.0]
 param([string]$Version = '1.0.0')
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
@@ -17,7 +17,13 @@ Copy-Item "$bin\ffmpeg.exe", "$bin\ffprobe.exe", "$ff\LICENSE", "$ff\README.txt"
 # DJI's LUT is not ours to share, so refuse to ship any LUT.
 if (Get-ChildItem $out -Recurse -Filter *.cube) { throw 'A .cube file got into the package.' }
 Add-Type -AssemblyName System.IO.Compression.FileSystem
+
+# Single file. The compressed FFmpeg is kept in dist, so later builds are quick.
+$id = (Get-FileHash "$bin\ffmpeg.exe").Hash.Substring(0, 12); $inner = "$dist\ffmpeg-$id.zip"; $one = "$dist\D-Log-M-Studio.exe"
+if (!(Test-Path $inner)) { [IO.Compression.ZipFile]::CreateFromDirectory("$out\ffmpeg", "$inner.tmp", 'Optimal', $false); Move-Item "$inner.tmp" $inner }
+[IO.File]::WriteAllText("$dist\ffmpeg.id", $id)
+& "$PSScriptRoot\build.ps1" -Out $one -FFmpegZip $inner -FFmpegId "$dist\ffmpeg.id"; if ($LASTEXITCODE) { throw 'Single-file build failed.' }
+
 [IO.Compression.ZipFile]::CreateFromDirectory($out, $zip, 'Optimal', $true)
 Remove-Item -Recurse -Force $out
-"$zip  $([math]::Round((Get-Item $zip).Length / 1MB)) MB"
-"SHA-256 $((Get-FileHash $zip).Hash)"
+foreach ($f in $one, $zip) { "$f  $([math]::Round((Get-Item $f).Length / 1MB)) MB  SHA-256 $((Get-FileHash $f).Hash)" }
