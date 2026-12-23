@@ -18,8 +18,6 @@ A small Windows app that turns flat D-Log M footage from the DJI Osmo Action 5 P
 
 You need 64-bit Windows 10 or 11, up-to-date graphics drivers and about 700 MB of free space, plus room for your videos.
 
-If your antivirus blocks the app, try the zip from [Releases](https://github.com/batfishh/d-log-m-studio/releases): extract the whole folder, then open the app inside it.
-
 To remove the app, delete the `.exe` and the `D-Log M Studio` folders in `%LOCALAPPDATA%` and `%APPDATA%`.
 
 ## Export formats
@@ -60,4 +58,4 @@ This is an independent project, not affiliated with or endorsed by DJI. DJI and 
 
 ## License
 
-[MIT](LICENSE) for this project. The downloads also contain an unmodified [FFmpeg build from gyan.dev](https://www.gyan.dev/ffmpeg/builds/), a separate program under the GPL v3. Its license and source link are under **Licenses** in the app, and in the `ffmpeg` folder of the zip.
+[MIT](LICENSE) for this project. The downloadable app also contains an unmodified [FFmpeg build from gyan.dev](https://www.gyan.dev/ffmpeg/builds/), a separate program under the GPL v3. Its license and source link are under **Licenses** in the app.
